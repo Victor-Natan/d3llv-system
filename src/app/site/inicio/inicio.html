@@ -1,6 +1,208 @@
-<main class="hero">
-  <p class="eyebrow">Impressão 3D sob medida</p>
-  <h1>Suas ideias ganham forma.</h1>
-  <p>Criamos peças personalizadas com impressão 3D.</p>
-  <a href="/pedido">Solicitar um pedido</a>
-</main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Impressão 3D sob medida</p>
+      <h1>
+        Ideias que saem do papel e
+        <span>ganham forma.</span>
+      </h1>
+      <p class="hero-description">
+        Peças personalizadas, protótipos e soluções criativas feitos com impressão 3D. Você imagina
+        — a gente ajuda a tornar real.
+      </p>
+      <div class="hero-actions">
+        <a class="button" routerLink="/pedido">
+          Começar meu pedido
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button button--quiet" routerLink="/portfolio"> Conhecer possibilidades </a>
+      </div>
+      <div class="hero-proof">
+        <span class="proof-icon" aria-hidden="true">✳</span>
+        <p>Do primeiro rascunho à peça pronta, com atenção a cada detalhe.</p>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-label="Ilustração de uma peça criada em impressão 3D">
+      <div class="art-glow"></div>
+      <div class="art-ring art-ring--one"></div>
+      <div class="art-ring art-ring--two"></div>
+      <svg
+        class="printed-object"
+        viewBox="0 0 440 440"
+        role="img"
+        aria-label="Objeto geométrico em tons roxos e magenta"
+      >
+        <defs>
+          <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e19cff" />
+            <stop offset=".52" stop-color="#a73bc1" />
+            <stop offset="1" stop-color="#651284" />
+          </linearGradient>
+          <linearGradient id="sideFace" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#902261" />
+            <stop offset="1" stop-color="#420d53" />
+          </linearGradient>
+          <linearGradient id="frontFace" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c24bd3" />
+            <stop offset="1" stop-color="#651284" />
+          </linearGradient>
+          <filter id="objectShadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="14" />
+            <feOffset dy="18" />
+            <feComponentTransfer>
+              <feFuncA type="linear" slope=".38" />
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#objectShadow)" stroke="#f4c1ff" stroke-opacity=".55" stroke-width="2">
+          <path d="m220 74 130 74-130 76-130-76z" fill="url(#topFace)" />
+          <path d="m90 148 130 76v147L90 294z" fill="url(#frontFace)" />
+          <path d="m220 224 130-76v146l-130 77z" fill="url(#sideFace)" />
+          <path d="m142 149 78-45 78 45-78 46z" fill="#24102e" stroke="#efbaff" />
+          <path d="m170 150 50-29 50 29-50 29z" fill="url(#topFace)" stroke-width="1" />
+          <path
+            d="M111 164v117m18-107v117m18-106v117m18-106v117m18-106v117m18-106v117"
+            fill="none"
+            stroke="#efbaff"
+            stroke-opacity=".24"
+            stroke-width="3"
+          />
+          <path
+            d="m240 235 90-53m-90 76 90-53m-90 76 90-53m-90 76 90-53m-90 76 90-53"
+            fill="none"
+            stroke="#ff9de2"
+            stroke-opacity=".26"
+            stroke-width="3"
+          />
+          <path
+            d="m101 149 119 69m-101-80 119 69m-101-80 119 69m-101-80 119 69"
+            fill="none"
+            stroke="white"
+            stroke-opacity=".16"
+            stroke-width="2"
+          />
+        </g>
+      </svg>
+      <div class="art-label art-label--top">
+        <span class="label-dot"></span>
+        <span>feito para você</span>
+      </div>
+      <div class="art-label art-label--bottom">
+        <span class="label-spark" aria-hidden="true">✦</span>
+        <span>Uma camada de cada vez</span>
+      </div>
+      <span class="art-coordinate art-coordinate--one">D3 / 001</span>
+      <span class="art-coordinate art-coordinate--two">-23.5505° / -46.6333°</span>
+    </div>
+  </div>
+  <div class="hero-bottom container">
+    <span>CRIATIVIDADE</span>
+    <span class="hero-bottom-line"></span>
+    <span>TECNOLOGIA</span>
+    <span class="hero-bottom-line"></span>
+    <span>FEITO EM 3D</span>
+  </div>
+</section>
+
+<section class="intro-section section-spacing">
+  <div class="container intro-grid">
+    <div>
+      <p class="eyebrow">Muito além de imprimir</p>
+      <h2>Uma boa ideia merece sair do <span>mundo das ideias.</span></h2>
+    </div>
+    <div class="intro-copy">
+      <p>
+        A D3llv transforma projetos em objetos reais. Cada pedido começa com uma conversa para
+        entender o que você precisa, como a peça será usada e qual prazo faz sentido.
+      </p>
+      <a class="text-link" routerLink="/contatos"
+        >Conheça a D3llv <span aria-hidden="true">→</span></a
+      >
+    </div>
+  </div>
+</section>
+
+<section class="possibilities section-spacing">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">O que podemos criar</p>
+        <h2>Peças com propósito. <span>Feitas para durar.</span></h2>
+      </div>
+      <a class="text-link" routerLink="/portfolio"
+        >Ver ideias de projetos <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <div class="possibility-grid">
+      <article class="possibility-card">
+        <span class="card-number">01</span>
+        <span class="possibility-icon icon-cube" aria-hidden="true"><i></i></span>
+        <h3>Peças personalizadas</h3>
+        <p>Um detalhe único para sua casa, seu hobby ou sua rotina.</p>
+      </article>
+      <article class="possibility-card">
+        <span class="card-number">02</span>
+        <span class="possibility-icon icon-layers" aria-hidden="true"><i></i></span>
+        <h3>Protótipos e ideias</h3>
+        <p>Teste formatos e conceitos com uma peça feita para o seu projeto.</p>
+      </article>
+      <article class="possibility-card">
+        <span class="card-number">03</span>
+        <span class="possibility-icon icon-shape" aria-hidden="true"><i></i></span>
+        <h3>Organização e utilidade</h3>
+        <p>Soluções criativas para pequenos desafios do dia a dia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="steps-section section-spacing">
+  <div class="container steps-grid">
+    <div class="steps-heading">
+      <p class="eyebrow">Simples assim</p>
+      <h2>Da sua ideia até a <span>sua peça.</span></h2>
+      <p>Você conta o que precisa. A gente conversa sobre os próximos passos.</p>
+      <a class="button" routerLink="/pedido">Pedir uma peça <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="steps-list">
+      <li>
+        <span class="step-index">01</span>
+        <div>
+          <h3>Conte sua ideia</h3>
+          <p>Descreva a peça, envie referências e diga o prazo desejado.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-index">02</span>
+        <div>
+          <h3>Alinhamos os detalhes</h3>
+          <p>A equipe entra em contato para conversar sobre o seu pedido.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-index">03</span>
+        <div>
+          <h3>Sua ideia ganha forma</h3>
+          <p>Com tudo combinado, a produção da sua peça pode começar.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="container closing-inner">
+    <div>
+      <p class="eyebrow">Vamos criar algo único?</p>
+      <h2>Seu próximo projeto começa <span>com uma ideia.</span></h2>
+    </div>
+    <a class="button button--light" routerLink="/pedido"
+      >Fazer um pedido <span aria-hidden="true">↗</span></a
+    >
+  </div>
+</section>

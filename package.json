@@ -5,8 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "dev:pages": "npm run build && wrangler pages dev",
+    "deploy:pages": "npm run build && wrangler pages deploy",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:server": "vitest run functions",
+    "typecheck:server": "tsc --noEmit --project tsconfig.functions.json"
   },
   "private": true,
   "packageManager": "npm@11.6.0",
@@ -17,6 +21,8 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@neondatabase/serverless": "^1.2.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -27,6 +33,7 @@
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "wrangler": "^4.177.0"
   }
 }

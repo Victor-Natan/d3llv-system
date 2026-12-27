@@ -1,1 +1,41 @@
-<p>cabecalho works!</p>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" aria-label="D3llv — página inicial">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-name">
+        D3llv
+        <span class="brand-caption">IMPRESSÃO 3D</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
+        >Início</a
+      >
+      <a routerLink="/portfolio" routerLinkActive="is-active">Portfólio</a>
+      <a routerLink="/contatos" routerLinkActive="is-active">Contatos</a>
+    </nav>
+
+    <a class="button header-cta" routerLink="/pedido">
+      Fazer um pedido
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <details class="mobile-menu">
+      <summary aria-label="Abrir menu">
+        <span class="sr-only">Abrir menu</span>
+        <span></span>
+        <span></span>
+      </summary>
+      <nav aria-label="Navegação móvel">
+        <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
+          >Início</a
+        >
+        <a routerLink="/portfolio" routerLinkActive="is-active">Portfólio</a>
+        <a routerLink="/contatos" routerLinkActive="is-active">Contatos</a>
+        <a routerLink="/pedido" routerLinkActive="is-active">Fazer um pedido</a>
+      </nav>
+    </details>
+  </div>
+</header>

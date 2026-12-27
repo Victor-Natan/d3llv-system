@@ -1,0 +1,221 @@
+:host {
+  display: block;
+}
+
+.portfolio-page {
+  padding-block: clamp(60px, 8vw, 100px) 100px;
+}
+
+.page-heading {
+  max-width: 760px;
+}
+
+.page-heading h1 {
+  margin: 21px 0 16px;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 770;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+
+.page-heading h1 span {
+  display: block;
+  background: linear-gradient(100deg, #d993f1, #b24cdb 53%, #e55c98);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-heading > p:last-child {
+  max-width: 600px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.gallery-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 33px 28px;
+  border: 1px solid rgb(210 137 236 / 16%);
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: rgb(101 18 132 / 8%);
+}
+
+.note-icon {
+  color: #d993f1;
+}
+
+.gallery-note p {
+  margin: 0;
+  color: #c7bacb;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gallery-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+
+.gallery-card--wide {
+  grid-column: 1 / -1;
+}
+
+.gallery-art {
+  position: relative;
+  display: grid;
+  min-height: 290px;
+  place-items: center;
+  overflow: hidden;
+}
+
+.gallery-card--wide .gallery-art {
+  min-height: 360px;
+}
+
+.gallery-art::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 8%) 0.6px, transparent 0.6px);
+  background-size: 12px 12px;
+  content: '';
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  opacity: 0.32;
+}
+
+.art--sculpture {
+  background:
+    radial-gradient(ellipse at 50% 55%, rgb(127 42 156 / 31%), transparent 53%),
+    linear-gradient(115deg, #211328, #130d19 60%, #24101f);
+}
+
+.art--organizer {
+  background:
+    radial-gradient(ellipse at 50% 58%, rgb(101 18 132 / 28%), transparent 52%),
+    linear-gradient(140deg, #1e1425, #130f17);
+}
+
+.art--prototype {
+  background:
+    radial-gradient(ellipse at 50% 55%, rgb(144 34 97 / 28%), transparent 52%),
+    linear-gradient(140deg, #24121f, #130f17);
+}
+
+.gallery-art svg {
+  position: relative;
+  width: min(80%, 490px);
+  filter: drop-shadow(0 25px 20px rgb(0 0 0 / 33%));
+  transition: transform 250ms ease;
+}
+
+.gallery-card:hover .gallery-art svg {
+  transform: translateY(-4px) scale(1.025);
+}
+
+.gallery-card--wide .gallery-art svg {
+  width: min(74%, 570px);
+}
+
+.art-tag {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 18px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgb(12 9 15 / 55%);
+  color: #ead8ef;
+  font-size: 0.68rem;
+  font-weight: 650;
+  backdrop-filter: blur(8px);
+}
+
+.gallery-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--color-border);
+  padding: 19px 22px 21px;
+}
+
+.gallery-caption div > span {
+  color: #a98eaf;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.gallery-caption h2 {
+  margin: 7px 0 0;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.caption-arrow {
+  color: #d993f1;
+  font-size: 1.15rem;
+}
+
+.portfolio-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 22px 25px;
+  background:
+    radial-gradient(ellipse at 14% 50%, rgb(101 18 132 / 16%), transparent 60%),
+    var(--color-surface);
+}
+
+.portfolio-cta p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 680;
+}
+
+@media (max-width: 640px) {
+  .portfolio-page {
+    padding-bottom: 70px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card--wide {
+    grid-column: auto;
+  }
+
+  .gallery-card--wide .gallery-art {
+    min-height: 280px;
+  }
+
+  .gallery-art {
+    min-height: 260px;
+  }
+
+  .portfolio-cta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .portfolio-cta .button {
+    width: 100%;
+  }
+}

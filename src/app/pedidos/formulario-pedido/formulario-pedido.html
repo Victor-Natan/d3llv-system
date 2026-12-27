@@ -1,1 +1,299 @@
-<p>formulario-pedido works!</p>
+<section class="order-page">
+  <div class="container order-layout">
+    <aside class="order-aside">
+      <a class="back-link" routerLink="/">← Voltar para o início</a>
+      <p class="eyebrow">Vamos tirar sua ideia do papel?</p>
+      <h1>Conte pra gente o que você quer <span>criar.</span></h1>
+      <p class="aside-copy">
+        Algumas informações ajudam a entender seu projeto. Depois do envio, a equipe entra em
+        contato pelo canal informado para conversar sobre os próximos passos.
+      </p>
+      <div class="aside-note">
+        <span aria-hidden="true">✳</span>
+        <p>Uma boa referência visual ajuda a explicar os detalhes da sua peça.</p>
+      </div>
+      <div class="aside-steps">
+        <span><i>01</i> Sua ideia</span>
+        <span><i>02</i> Conversamos</span>
+        <span><i>03</i> Ganha forma</span>
+      </div>
+    </aside>
+
+    <div class="form-card">
+      @if (orderSent) {
+        <div class="success-state" role="status" aria-live="polite">
+          <span class="success-icon" aria-hidden="true">✓</span>
+          <p class="eyebrow">Pedido recebido</p>
+          <h2>Obrigado por compartilhar sua ideia.</h2>
+          <p>
+            Seu pedido foi enviado. A equipe da D3llv vai analisar as informações e entrar em
+            contato pelo canal informado.
+          </p>
+          <button class="button" type="button" (click)="orderSent = false">
+            Enviar outro pedido
+          </button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="form-heading">
+            <span>FORMULÁRIO DE PEDIDO</span>
+            <span class="required-note"><b>*</b> obrigatório</span>
+          </div>
+
+          @if (submitError) {
+            <div class="form-alert" role="alert">{{ submitError }}</div>
+          }
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Deixe este campo vazio</label>
+            <input
+              id="website"
+              type="text"
+              formControlName="website"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="nomeCompleto">Nome completo <span>*</span></label>
+            <input
+              id="nomeCompleto"
+              type="text"
+              formControlName="nomeCompleto"
+              autocomplete="name"
+              placeholder="Seu nome e sobrenome"
+              [attr.aria-invalid]="submitted && form.controls.nomeCompleto.invalid"
+              [attr.aria-describedby]="
+                submitted && form.controls.nomeCompleto.invalid ? 'nome-error' : null
+              "
+            />
+            @if (submitted && form.controls.nomeCompleto.invalid) {
+              <p class="field-error" id="nome-error">Informe seu nome e sobrenome.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="contato">WhatsApp ou e-mail <span>*</span></label>
+            <input
+              id="contato"
+              type="text"
+              formControlName="contato"
+              autocomplete="email"
+              placeholder="Como podemos falar com você?"
+              [attr.aria-invalid]="submitted && form.controls.contato.invalid"
+              [attr.aria-describedby]="
+                submitted && form.controls.contato.invalid ? 'contato-error' : null
+              "
+            />
+            @if (submitted && form.controls.contato.invalid) {
+              <p class="field-error" id="contato-error">
+                Informe um e-mail válido ou número de WhatsApp com DDD.
+              </p>
+            }
+          </div>
+
+          <fieldset class="field">
+            <legend>Cor da peça <span>*</span></legend>
+            <div class="choice-grid">
+              <button
+                class="choice-button"
+                type="button"
+                [class.is-selected]="form.controls.cor.value === 'colorido'"
+                [attr.aria-pressed]="form.controls.cor.value === 'colorido'"
+                (click)="setColor('colorido')"
+              >
+                <span class="choice-swatch swatch-rainbow" aria-hidden="true"></span>
+                Colorido
+              </button>
+              <button
+                class="choice-button"
+                type="button"
+                [class.is-selected]="form.controls.cor.value === 'unica'"
+                [attr.aria-pressed]="form.controls.cor.value === 'unica'"
+                (click)="setColor('unica')"
+              >
+                <span class="choice-swatch swatch-single" aria-hidden="true"></span>
+                Cor única
+              </button>
+            </div>
+            @if (submitted && form.controls.cor.invalid) {
+              <p class="field-error">Escolha uma opção de cor.</p>
+            }
+          </fieldset>
+
+          @if (form.controls.cor.value === 'unica') {
+            <div class="field conditional-field">
+              <label for="corUnica">Qual cor? <span>*</span></label>
+              <input
+                id="corUnica"
+                type="text"
+                formControlName="corUnica"
+                placeholder="Ex.: preto fosco, azul..."
+                [attr.aria-invalid]="submitted && form.controls.corUnica.invalid"
+              />
+              @if (submitted && form.controls.corUnica.invalid) {
+                <p class="field-error">Informe a cor desejada.</p>
+              }
+            </div>
+          }
+
+          <fieldset class="field">
+            <legend>Medida principal <span>*</span></legend>
+            <div class="choice-grid measure-choices">
+              <button
+                class="choice-button"
+                type="button"
+                [class.is-selected]="form.controls.tipoMedida.value === 'comprimento'"
+                [attr.aria-pressed]="form.controls.tipoMedida.value === 'comprimento'"
+                (click)="setMeasureType('comprimento')"
+              >
+                Comprimento
+              </button>
+              <button
+                class="choice-button"
+                type="button"
+                [class.is-selected]="form.controls.tipoMedida.value === 'altura'"
+                [attr.aria-pressed]="form.controls.tipoMedida.value === 'altura'"
+                (click)="setMeasureType('altura')"
+              >
+                Altura
+              </button>
+            </div>
+            @if (submitted && form.controls.tipoMedida.invalid) {
+              <p class="field-error">Escolha comprimento ou altura.</p>
+            }
+            <label class="sr-only" for="medidaCm">Valor em centímetros</label>
+            <div class="measure-input">
+              <input
+                id="medidaCm"
+                type="number"
+                formControlName="medidaCm"
+                min="0.01"
+                step="0.1"
+                inputmode="decimal"
+                placeholder="Ex.: 12"
+                [attr.aria-invalid]="submitted && form.controls.medidaCm.invalid"
+              />
+              <span>cm</span>
+            </div>
+            @if (submitted && form.controls.medidaCm.invalid) {
+              <p class="field-error">Informe uma medida maior que zero.</p>
+            }
+          </fieldset>
+
+          <div class="field">
+            <label for="fotos">Fotos de referência <span>*</span></label>
+            <p class="field-help">Envie de 1 a 5 imagens JPG, PNG ou WEBP. Até 5 MB por foto.</p>
+            <label class="upload-area" for="fotos">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span
+                ><strong>Escolher fotos</strong
+                ><small>ou toque aqui para procurar no dispositivo</small></span
+              >
+              <input
+                id="fotos"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                (change)="setPhotos($event)"
+                aria-describedby="photo-help"
+              />
+            </label>
+            <span id="photo-help" class="sr-only"
+              >De 1 a 5 imagens JPG, PNG ou WEBP, com até 5 MB cada.</span
+            >
+            @if (form.controls.fotos.value.length > 0) {
+              <ul class="photo-list" aria-label="Fotos selecionadas">
+                @for (
+                  photo of form.controls.fotos.value;
+                  track photo.name + photo.lastModified + $index;
+                  let index = $index
+                ) {
+                  <li>
+                    <span class="photo-name">{{ photo.name }}</span>
+                    <button
+                      type="button"
+                      (click)="removePhoto(index)"
+                      [attr.aria-label]="'Remover ' + photo.name"
+                    >
+                      Remover
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+            @if (submitted && form.controls.fotos.hasError('photoCount')) {
+              <p class="field-error">
+                @if (form.controls.fotos.value.length > 5) {
+                  Você pode enviar no máximo 5 fotos.
+                } @else {
+                  Selecione pelo menos 1 foto.
+                }
+              </p>
+            }
+            @if (submitted && form.controls.fotos.hasError('photoType')) {
+              <p class="field-error">Use somente arquivos JPG, PNG ou WEBP.</p>
+            }
+            @if (submitted && form.controls.fotos.hasError('photoSize')) {
+              <p class="field-error">Cada foto deve ter no máximo 5 MB.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="descricao"
+              >Conte mais sobre a peça <span class="optional">(opcional)</span></label
+            >
+            <textarea
+              id="descricao"
+              formControlName="descricao"
+              rows="4"
+              maxlength="1000"
+              placeholder="Detalhes, uso ou outras referências que possam ajudar..."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="prazo">Prazo desejado <span>*</span></label>
+            <input
+              id="prazo"
+              type="date"
+              formControlName="prazo"
+              [min]="today"
+              [attr.aria-invalid]="submitted && form.controls.prazo.invalid"
+            />
+            @if (submitted && form.controls.prazo.hasError('required')) {
+              <p class="field-error">Informe uma data desejada.</p>
+            } @else if (submitted && form.controls.prazo.invalid) {
+              <p class="field-error">Escolha uma data futura.</p>
+            }
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" formControlName="consentimento" />
+            <span>
+              Li o aviso de privacidade e autorizo o uso dos meus dados para responder a este
+              pedido. Posso solicitar a exclusão dos dados usando o contato informado no formulário.
+            </span>
+          </label>
+          @if (submitted && form.controls.consentimento.invalid) {
+            <p class="field-error consent-error">
+              É necessário autorizar o uso dos dados para enviar o pedido.
+            </p>
+          }
+
+          <button class="button submit-button" type="submit" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              Enviando pedido...
+            } @else {
+              Enviar pedido <span aria-hidden="true">↗</span>
+            }
+          </button>
+          <p class="form-footnote">
+            Seus dados serão usados apenas para avaliar e responder ao pedido.
+          </p>
+        </form>
+      }
+    </div>
+  </div>
+</section>

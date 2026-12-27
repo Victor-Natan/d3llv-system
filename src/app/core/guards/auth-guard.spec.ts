@@ -1,16 +1,36 @@
 import { TestBed } from '@angular/core/testing';
-import { CanMatchFn } from '@angular/router';
+import {
+  PartialMatchRouteSnapshot,
+  Route,
+  Router,
+  convertToParamMap,
+  provideRouter,
+} from '@angular/router';
 import { authGuard } from './auth-guard';
 
 describe('authGuard', () => {
-  const executeGuard: CanMatchFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => authGuard(...guardParameters));
-
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [provideRouter([])],
+    });
   });
 
-  it('should be created', () => {
-    expect(executeGuard).toBeTruthy();
+  it('redirects panel access to login until authentication is implemented', () => {
+    const route: Route = { path: 'painel' };
+    const currentSnapshot: PartialMatchRouteSnapshot = {
+      routeConfig: route,
+      url: [],
+      params: {},
+      queryParams: {},
+      fragment: null,
+      data: {},
+      outlet: 'primary',
+      title: undefined,
+      paramMap: convertToParamMap({}),
+      queryParamMap: convertToParamMap({}),
+    };
+    const result = TestBed.runInInjectionContext(() => authGuard(route, [], currentSnapshot));
+
+    expect(result).toEqual(TestBed.inject(Router).parseUrl('/painel/login'));
   });
 });
