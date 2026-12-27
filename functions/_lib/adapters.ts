@@ -11,6 +11,7 @@ export interface OrderEnvironment {
   NEON_STORAGE_SECRET_ACCESS_KEY?: string;
   RESEND_API_KEY?: string;
   RESEND_FROM_EMAIL?: string;
+  RESEND_TO_EMAILS?: string;
   RATE_LIMIT_HMAC_SECRET?: string;
 }
 
@@ -23,6 +24,7 @@ interface OrderConfig {
   NEON_STORAGE_SECRET_ACCESS_KEY: string;
   RESEND_API_KEY?: string;
   RESEND_FROM_EMAIL?: string;
+  RESEND_TO_EMAILS?: string;
   RATE_LIMIT_HMAC_SECRET: string;
 }
 
@@ -66,6 +68,7 @@ export function getOrderConfig(environment: OrderEnvironment): OrderConfig | nul
     NEON_STORAGE_SECRET_ACCESS_KEY: storageSecretAccessKey,
     RESEND_API_KEY: readRequired(environment.RESEND_API_KEY) ?? undefined,
     RESEND_FROM_EMAIL: readRequired(environment.RESEND_FROM_EMAIL) ?? undefined,
+    RESEND_TO_EMAILS: readRequired(environment.RESEND_TO_EMAILS) ?? undefined,
     RATE_LIMIT_HMAC_SECRET: rateLimitHmacSecret,
   };
 }
@@ -181,7 +184,7 @@ export function createOrderDependencies(config: OrderConfig): OrderDependencies 
         },
         body: JSON.stringify({
           from: config.RESEND_FROM_EMAIL,
-          to: ['victornatan280@gmail.com', 'gabi.reck@icloud.com'],
+          to: getNotificationRecipients(config.RESEND_TO_EMAILS),
           subject: `Novo pedido ${order.id.slice(0, 8)} — D3llv`,
           text: createNotificationText(order),
         }),
@@ -223,6 +226,21 @@ async function hashClientIp(clientIp: string, secret: string): Promise<string> {
 function readRequired(value: string | undefined): string | null {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
+}
+
+function getNotificationRecipients(configuredRecipients?: string): string[] {
+  if (configuredRecipients === undefined) {
+    return ['victornatan280@gmail.com', 'gabi.reck@icloud.com'];
+  }
+
+  const recipients = configuredRecipients
+    .split(',')
+    .map((recipient) => recipient.trim())
+    .filter(Boolean);
+  if (recipients.length === 0) {
+    throw new Error('Resend recipients are not configured.');
+  }
+  return recipients;
 }
 
 function createNotificationText(order: NewOrder): string {

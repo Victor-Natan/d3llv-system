@@ -34,17 +34,27 @@ Há honeypot e limite de 5 tentativas por IP por hora. O limitador armazena some
 
 Configure estas variáveis como **secrets/vars do servidor Cloudflare Pages**:
 
+**Secrets**
+
 - `DATABASE_URL`
-- `NEON_STORAGE_ENDPOINT`
-- `NEON_STORAGE_REGION`
-- `NEON_STORAGE_BUCKET`
 - `NEON_STORAGE_ACCESS_KEY_ID`
 - `NEON_STORAGE_SECRET_ACCESS_KEY`
 - `RESEND_API_KEY`
-- `RESEND_FROM_EMAIL` — endereço em um domínio verificado no Resend
 - `RATE_LIMIT_HMAC_SECRET` — segredo aleatório forte para pseudonimizar IPs no rate limit
 
+**Variables**
+
+- `NEON_STORAGE_ENDPOINT`
+- `NEON_STORAGE_REGION`
+- `NEON_STORAGE_BUCKET`
+- `RESEND_FROM_EMAIL` — endereço em um domínio verificado no Resend
+- `RESEND_TO_EMAILS` — opcional, e-mails separados por vírgula; sem essa variável, os avisos vão aos dois destinatários de produção
+
 Não coloque valores reais em arquivos versionados. Para produção, configure os secrets no projeto Cloudflare Pages e faça o deploy por lá. A URL de preview/produção da Vercel não executará essa Function.
+
+Para testar antes de verificar um domínio, use `onboarding@resend.dev` em `RESEND_FROM_EMAIL` e configure `RESEND_TO_EMAILS` somente com o e-mail dono da conta Resend. O rate limit apaga registros com mais de 24 horas no início de cada tentativa; sem novas tentativas, a limpeza só ocorre quando chegar a próxima solicitação.
+
+Após verificar o domínio, troque `RESEND_FROM_EMAIL` por um remetente desse domínio e remova `RESEND_TO_EMAILS`; assim a API volta a enviar aos dois destinatários de produção.
 
 ### Homologação antes do login
 
