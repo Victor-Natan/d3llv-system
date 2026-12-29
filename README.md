@@ -50,7 +50,13 @@ Configure estas variáveis como **secrets/vars do servidor Cloudflare Pages**:
 - `RESEND_FROM_EMAIL` — endereço em um domínio verificado no Resend
 - `RESEND_TO_EMAILS` — opcional, e-mails separados por vírgula; sem essa variável, os avisos vão aos dois destinatários de produção
 
-Não coloque valores reais em arquivos versionados. Para produção, configure os secrets no projeto Cloudflare Pages e faça o deploy por lá. A URL de preview/produção da Vercel não executará essa Function.
+Para cadastrar pelo terminal, faça `npx wrangler login`, confirme o projeto com `npx wrangler pages project list` e copie `.dev.vars.example` para `.env.production` (por exemplo, no PowerShell: `Copy-Item .dev.vars.example .env.production`). Substitua todos os valores de exemplo por valores reais antes de enviar; para o teste do Resend, use `RESEND_FROM_EMAIL=onboarding@resend.dev` e adicione `RESEND_TO_EMAILS` com somente o e-mail dono da conta. Não rode o bulk com placeholders ou campos ainda não preenchidos. Confira antes que o arquivo é ignorado (`git check-ignore -v .env.production`) e então execute:
+
+```bash
+npx wrangler pages secret bulk .env.production --project-name NOME_DO_PROJETO
+```
+
+O comando `secret bulk` cadastra todas as entradas como **Secrets**, inclusive endpoint, região, bucket e remetente que poderiam ser Variables. Isso é seguro, embora esses valores não secretos também fiquem ocultos no painel. `.env.production` e `.dev.vars*` são ignorados pelo Git; mantenha valores reais fora de arquivos versionados. Depois de alterar os bindings/secrets, faça um novo deploy no Pages para testar a nova configuração. A URL de preview/produção da Vercel não executará essa Function.
 
 Para testar antes de verificar um domínio, use `onboarding@resend.dev` em `RESEND_FROM_EMAIL` e configure `RESEND_TO_EMAILS` somente com o e-mail dono da conta Resend. O rate limit apaga registros com mais de 24 horas no início de cada tentativa; sem novas tentativas, a limpeza só ocorre quando chegar a próxima solicitação.
 
